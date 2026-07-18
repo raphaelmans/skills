@@ -107,6 +107,26 @@ class MaterializePackTests(unittest.TestCase):
         self.assertEqual(dirty_check.returncode, 1)
         self.assertIn("modified: tdd/SKILL.md", dirty_check.stderr)
 
+    def test_rematerialization_preserves_pack_documentation(self) -> None:
+        first_result = self.run_materializer()
+        self.assertEqual(first_result.returncode, 0, first_result.stderr)
+        pack = self.repo / PACK_RELATIVE
+        pack_documentation = pack / "PACK.md"
+        third_party = pack / "THIRD_PARTY.md"
+        pack_documentation.write_text("pack documentation\n", encoding="utf-8")
+        third_party.write_text("license notes\n", encoding="utf-8")
+
+        second_result = self.run_materializer()
+
+        self.assertEqual(second_result.returncode, 0, second_result.stderr)
+        self.assertTrue(pack_documentation.is_file())
+        self.assertTrue(third_party.is_file())
+        self.assertEqual(
+            pack_documentation.read_text(encoding="utf-8"),
+            "pack documentation\n",
+        )
+        self.assertEqual(third_party.read_text(encoding="utf-8"), "license notes\n")
+
     def test_check_reports_missing_and_unexpected_files(self) -> None:
         result = self.run_materializer()
         self.assertEqual(result.returncode, 0, result.stderr)
