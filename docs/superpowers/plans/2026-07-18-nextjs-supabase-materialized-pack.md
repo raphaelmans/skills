@@ -217,7 +217,7 @@ Expected: all tests PASS.
 - [ ] **Step 4: Audit the materialized pack**
 
 ```bash
-skillshare audit packs/nextjs-supabase-web-app --profile strict --no-tui --yes
+skillshare audit ./packs/nextjs-supabase-web-app --profile strict --no-tui --yes
 ```
 
 Expected: command completes; any HIGH or CRITICAL findings are reviewed before tagging.
@@ -225,7 +225,7 @@ Expected: command completes; any HIGH or CRITICAL findings are reviewed before t
 - [ ] **Step 5: Verify Skillshare discovery**
 
 ```bash
-skillshare install packs/nextjs-supabase-web-app --all --dry-run
+skillshare install ./packs/nextjs-supabase-web-app --all --dry-run
 ```
 
 Expected: exactly eight skills are discovered.
