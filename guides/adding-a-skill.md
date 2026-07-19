@@ -98,7 +98,7 @@ skill name. Review the install audit before accepting any override.
 
 ```bash
 SKILL_NAME="example-skill"
-skillshare new "$SKILL_NAME"
+skillshare new "$SKILL_NAME" -g
 ```
 
 Complete the generated skill at:
@@ -292,4 +292,3 @@ adoption explicit and reviewable.
 - [ ] The registry and pack are committed under a new immutable domain tag.
 - [ ] The remote has both the release commit and tag.
 - [ ] A consumer can reinstall the pack at the new tag and sync project targets.
-

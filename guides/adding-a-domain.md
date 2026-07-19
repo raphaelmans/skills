@@ -108,7 +108,7 @@ by `skillshare check` and `skillshare update` later.
 ```bash
 SKILL_NAME="example-skill-one"
 
-skillshare new "$SKILL_NAME"
+skillshare new "$SKILL_NAME" -g
 ```
 
 Complete and review:
@@ -387,4 +387,3 @@ configuration according to the project's dependency policy.
 - [ ] The release commit and immutable domain tag are present on the remote.
 - [ ] A clean project can install the domain subfolder at that tag.
 - [ ] `skillshare sync -p` publishes every child skill to the selected targets.
-
