@@ -1,0 +1,53 @@
+{
+  "pack": "marketing-growth",
+  "schema_version": 1,
+  "skills": [
+    {
+      "brick": "marketing-growth",
+      "files": {
+        "SKILL.md": "sha256:2b3fb5702dfcec3ff7b77d8734c40ed79796c1f372c3c5d540b8bc43ef86b05e",
+        "references/schema-examples.md": "sha256:5d55c96ae9859a5fb84cb18828c4a96dcd468e7aeec667c88fdf9032558ab318"
+      },
+      "name": "schema-markup"
+    },
+    {
+      "brick": "marketing-growth",
+      "files": {
+        "SKILL.md": "sha256:71cc3891cbe914bff0ea964db8ff41aad8b162a0c7e492d91184c4f233b0fc35",
+        "references/mermaid-templates.md": "sha256:362190c7d3f419d5f445170f1fb17beecc163937d2068922893b7a69eeb25f0f",
+        "references/navigation-patterns.md": "sha256:2efa772709b753e33d5018c007147ca30aaa95a04b04dc0df6227ea5a053078b",
+        "references/site-type-templates.md": "sha256:3c3cd7ce5e31c502dc071baf82bb58cb30f5edf4a2fd8ca052fbc8f3777db140"
+      },
+      "name": "site-architecture"
+    },
+    {
+      "brick": "marketing-growth",
+      "files": {
+        "SKILL.md": "sha256:bde759f3482918f0708c73e3955b0a1ad6158e54bdfc1025bcbae8d4bbe6528a",
+        "references/experiments.md": "sha256:bbcc356c0af36cfaa4556bf9e929deac30c65cafb37f909d7c51d4777fe254ca"
+      },
+      "name": "page-cro"
+    },
+    {
+      "brick": "marketing-growth",
+      "files": {
+        "SKILL.md": "sha256:4ff338d7961931c4cb939fbeabf6954c86db318e97b6502613ac5ad42b362fdd",
+        "references/event-library.md": "sha256:efc7bdb0a7b3efdea9e67ff0d1bc894dcf89ec9b9b8f3414f123d12bee109412",
+        "references/ga4-implementation.md": "sha256:f33fd6db0cbdb1bdc183af5f52bedd956d14680e54bca2e2c3917de29698636e",
+        "references/gtm-implementation.md": "sha256:112da33832439d2ae0b2729e5031fc927df444cd1ae8eb20542d45c1b5690f52"
+      },
+      "name": "analytics-tracking"
+    },
+    {
+      "brick": "marketing-growth",
+      "files": {
+        "SKILL.md": "sha256:40f85f0faada764c1eeb66fb43f94c7b0d572e1848d26685d41e1c39dce1d632"
+      },
+      "name": "product-marketing-context"
+    }
+  ],
+  "source": {
+    "commit": "8828e03cd6eb68a49be975601a73271a3c82fa75",
+    "dirty": true
+  }
+}

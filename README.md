@@ -10,8 +10,7 @@ That allows one monorepo to hold multiple independently consumed packs:
 ```text
 packs/
   nextjs-supabase-web-app/
-  finance/
-  mobile/
+  marketing-growth/
 ```
 
 Use tags named `<pack>-v<semver>` so a consumer can pin one pack's release intent,
@@ -45,8 +44,8 @@ cd /path/to/your-project
 skillshare init -p
 ```
 
-Install this pack as a tracked sparse clone pinned to its immutable release tag,
-then sync its eight skills to the project's configured AI tools:
+Install the application pack as a tracked sparse clone pinned to its immutable
+release tag:
 
 ```bash
 skillshare install \
@@ -54,19 +53,33 @@ skillshare install \
   --track \
   --branch nextjs-supabase-web-app-v1.0.0 \
   --name nextjs-supabase-web-app \
+  --force \
+  -p
+```
+
+Install Marketing Growth as a second tracked sparse clone:
+
+```bash
+skillshare install \
+  github.com/raphaelmans/skills/packs/marketing-growth \
+  --track \
+  --branch marketing-growth-v1.0.0 \
+  --name marketing-growth \
+  --force \
   -p
 skillshare sync -p
 ```
 
-The tracked checkout is stored under the project's Skillshare source as
-`_nextjs-supabase-web-app`. Skillshare recursively discovers the skills inside the
-sparse-checked-out pack and syncs them to the project targets.
+The tracked checkouts coexist as `_nextjs-supabase-web-app` and
+`_marketing-growth`. Skillshare recursively discovers eight application skills and
+five growth skills, then syncs both sets to the project targets. `--force` keeps the
+reviewed strict-audit findings visible while allowing installation.
 
 To upgrade, replace the tag in the install command with the next immutable release,
 add `--force`, then run `skillshare sync -p` again. Review the new tag's diff and
 `THIRD_PARTY.md` before upgrading.
 
-## Maintain the Next.js + Supabase pack
+## Maintain registered packs
 
 The current canonical source defaults to `~/.config/skillshare/skills`. Refresh the
 local Skillshare source/targets, materialize the allowlisted skills, and verify the
@@ -74,16 +87,19 @@ result:
 
 ```bash
 skillshare sync -g
-python3 scripts/materialize_pack.py
+python3 scripts/materialize_pack.py --pack marketing-growth
+python3 scripts/materialize_pack.py --check --pack marketing-growth
 python3 scripts/materialize_pack.py --check
 python3 -m unittest -v tests/test_materialize_pack.py
 skillshare audit ./packs/nextjs-supabase-web-app --profile strict --no-tui --yes
-skillshare install ./packs/nextjs-supabase-web-app --all --dry-run
+skillshare audit ./packs/marketing-growth --profile strict --no-tui --yes
 ```
 
-`materialize_pack.py` validates all eight sources before replacing the pack. It
-excludes local artifacts, stages the full snapshot first, preserves the two pack
-documents, and writes the lock only after copying succeeds.
+Pack definitions live in `packs/registry.json`. With no `--pack`, the materializer
+operates on every registered pack; repeat `--pack NAME` to select one or more. It
+validates all selected definitions and sources before replacing any pack, excludes
+local artifacts, stages each snapshot, preserves the two pack documents, and writes
+the lock only after copying succeeds.
 
 ## Release playbook
 
