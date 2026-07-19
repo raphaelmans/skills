@@ -17,6 +17,12 @@ Use tags named `<pack>-v<semver>` so a consumer can pin one pack's release inten
 even though a Git tag always identifies a commit for the whole repository. Never
 move or overwrite a published tag.
 
+## Maintainer guides
+
+See the [maintainer guides](guides/README.md) for the complete workflows to add a
+domain, add a skill to a domain, update a published skill, release a pack, and
+upgrade consuming projects.
+
 ## Pack contract
 
 Every pack follows this layout:
