@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "nextjs-supabase-web-app": {
+      "description": "Production Next.js and Supabase application skills.",
+      "skills": [
+        {
+          "name": "tdd",
+          "brick": "generic-code"
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "brick": "next-react"
+        },
+        {
+          "name": "vercel-composition-patterns",
+          "brick": "next-react"
+        },
+        {
+          "name": "vitest",
+          "brick": "next-react"
+        },
+        {
+          "name": "shadcn",
+          "brick": "next-react"
+        },
+        {
+          "name": "shadcn-ui",
+          "brick": "next-react"
+        },
+        {
+          "name": "supabase",
+          "brick": "supabase"
+        },
+        {
+          "name": "supabase-postgres-best-practices",
+          "brick": "supabase"
+        }
+      ]
+    },
+    "marketing-growth": {
+      "description": "SEO, analytics, conversion, and product marketing skills.",
+      "skills": [
+        {
+          "name": "schema-markup",
+          "brick": "marketing-growth"
+        },
+        {
+          "name": "site-architecture",
+          "brick": "marketing-growth"
+        },
+        {
+          "name": "page-cro",
+          "brick": "marketing-growth"
+        },
+        {
+          "name": "analytics-tracking",
+          "brick": "marketing-growth"
+        },
+        {
+          "name": "product-marketing-context",
+          "brick": "marketing-growth"
+        }
+      ]
+    }
+  }
+}
